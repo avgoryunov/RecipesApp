@@ -7,6 +7,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.commit
+import androidx.fragment.app.replace
 import ru.avgoryunov.recipesapp.databinding.FragmentListRecipesBinding
 
 class RecipesListFragment : Fragment() {
@@ -38,6 +40,7 @@ class RecipesListFragment : Fragment() {
         }
 
         initUI()
+        initRecycler()
     }
 
     private fun initUI() {
@@ -53,6 +56,26 @@ class RecipesListFragment : Fragment() {
             null
         }
         binding.ivCategoryImage.setImageDrawable(drawable)
+    }
+
+    private fun initRecycler() {
+        val recipes = categoryId?.let { STUB.getRecipesByCategoryId(0) } ?: emptyList()
+        val recipesAdapter = RecipesListAdapter(recipes)
+        binding.rvRecipe.adapter = recipesAdapter
+        recipesAdapter.setOnItemClickListener(object :
+            RecipesListAdapter.OnItemClickListener {
+            override fun onItemClick(recipeId: Int) {
+                openRecipesByRecipeId(recipeId)
+            }
+        })
+    }
+
+    private fun openRecipesByRecipeId(recipeId: Int) {
+        parentFragmentManager.commit {
+            setReorderingAllowed(true)
+            replace<RecipeFragment>(R.id.mainContainer)
+            addToBackStack(null)
+        }
     }
 
     override fun onDestroyView() {
