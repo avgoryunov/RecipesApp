@@ -59,7 +59,7 @@ class RecipesListFragment : Fragment() {
     }
 
     private fun initRecycler() {
-        val recipes = categoryId?.let { STUB.getRecipesByCategoryId(it) } ?: emptyList()
+        val recipes = categoryId?.let { STUB.getRecipesByCategoryId(0) } ?: emptyList()
         val recipesAdapter = RecipesListAdapter(recipes)
         binding.rvRecipe.adapter = recipesAdapter
         recipesAdapter.setOnItemClickListener(object :
