@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("org.jetbrains.kotlin.plugin.parcelize")
 }
 
 android {
@@ -36,6 +37,7 @@ android {
 }
 
 dependencies {
+    implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.3.10")
     implementation("androidx.fragment:fragment-ktx:1.9.0")
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
